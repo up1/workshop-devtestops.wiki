@@ -30,9 +30,9 @@ pipeline {
     post {
         always {
             sh 'docker compose down'
+            junit 'postman/reports/results-dotnet.xml'
         }
     }
 }
-
 
 ```
