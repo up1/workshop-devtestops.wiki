@@ -15,6 +15,29 @@ pipeline {
                 sh 'docker compose build dotnet-api'
             }
         }
+        stage('XYZ') {
+        
+            parallel {
+                stage('B1') {
+                    
+                    steps {
+                        echo "On B1"
+                    }
+                }
+                stage('B2') {
+                    
+                    steps {
+                        echo "On B2"
+                    }
+                }
+                stage('B3') {
+                    
+                    steps {
+                        echo "On B3"
+                    }
+                }
+            }
+        }
         stage('Run') {
             steps {
                 sh 'docker compose up -d dotnet-api'
