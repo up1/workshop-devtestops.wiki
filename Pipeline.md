@@ -1,6 +1,8 @@
 ```
 pipeline {
-    agent any
+    agent {
+        label 'docker01'
+    }
 
     stages {
         stage('Detect changes') {
@@ -13,17 +15,18 @@ pipeline {
                 sh 'docker compose build dotnet-api'
             }
         }
-        stage('Test') {
+        stage('Run') {
             steps {
-                echo 'Hello World'
+                sh 'docker compose up -d dotnet-api'
             }
         }
-        stage('Deploy') {
+        stage('Test') {
             steps {
-                echo 'Hello World'
+                sh 'docker compose run dotnet-api-test --abort-on-container-exit'
             }
         }
     }
 }
+
 
 ```
