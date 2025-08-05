@@ -22,8 +22,14 @@ pipeline {
         }
         stage('Test') {
             steps {
-                sh 'docker compose run dotnet-api-test --abort-on-container-exit'
+                sh 'docker compose up dotnet-api-test --abort-on-container-exit'
             }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker compose down'
         }
     }
 }
