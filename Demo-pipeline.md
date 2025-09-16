@@ -5,7 +5,7 @@ pipeline {
     stages {
         stage('Check code change') {
             steps {
-                echo 'Hello World'
+                git branch: 'main', url: 'https://github.com/up1/workshop-devtestops.git'
             }
         }
         stage('Build python API') {
@@ -25,4 +25,5 @@ pipeline {
         }
     }
 }
+
 ```
