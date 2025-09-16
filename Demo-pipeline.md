@@ -27,6 +27,11 @@ docker compose up -d python-api'''
             }
         }
     }
+    post {
+        always {
+            junit 'postman/reports/*.xml'
+        }
+    }
 }
 
 ```
