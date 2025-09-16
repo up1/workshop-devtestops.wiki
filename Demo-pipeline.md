@@ -1,6 +1,8 @@
 ```
 pipeline {
-    agent any
+    agent {
+        label 'node01'
+    }
 
     stages {
         stage('Check code change') {
@@ -26,6 +28,5 @@ docker compose up -d python-api'''
         }
     }
 }
-
 
 ```
