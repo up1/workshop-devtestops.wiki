@@ -1,6 +1,9 @@
 ```
 pipeline {
-    agent any
+    agent {
+        label 'node01'
+    }
+
 
     stages {
         stage('Code change') {
@@ -10,17 +13,20 @@ pipeline {
         }
         stage('Build') {
             steps {
-                echo 'Hello World'
+                sh '''
+                docker compose down
+                docker compose build python-api
+                '''
             }
         }
         stage('Run') {
             steps {
-                echo 'Hello World'
+                sh 'docker compose up -d python-api'
             }
         }
         stage('Test') {
             steps {
-                echo 'Hello World'
+                sh 'docker compose run python-api-test'
             }
         }
     }
