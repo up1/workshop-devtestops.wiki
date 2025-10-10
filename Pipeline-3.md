@@ -1,6 +1,9 @@
 ```
 pipeline {
-    agent any
+    agent {
+        label 'docker01'
+    }
+
 
     stages {
         stage('Detect change') {
@@ -15,11 +18,10 @@ pipeline {
         }
         stage('API testing') {
             steps {
-                echo 'Hello World'
+                sh '''docker compose down
+                docker compose up python-api-test --abort-on-container-exit'''
             }
         }
     }
 }
-
-
 ```
