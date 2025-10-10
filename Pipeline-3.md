@@ -23,5 +23,11 @@ pipeline {
             }
         }
     }
+    post {
+        always {
+            junit 'postman/reports/*.xml'
+        }
+    }
 }
+
 ```
